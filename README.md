@@ -4,20 +4,9 @@ A minimalist typing test for the terminal. You get a clean, quiet place to type:
 words, bright correct letters, red mistakes, a block caret and live stats. When the test ends, a
 results screen shows your numbers and how you're progressing.
 
-```
- ◆ glyph                                                time 30 · english 1k · normal
-
-           27
-           to pose dog water write complete ha▌ science front company one base be
-           island state wear led fast total how saw were paper never me seem hour
-           cry an warm guide mountain through keep come character set yard fast
-
-           ━━━━━━━━━──────────────────────────────────────────────────────────────
-
-     wpm 131   raw 147   lpm 657   lps 10.9   acc 91%   err 3   chars 31/3   time 3.1s
-
-    tab+enter restart   esc menu   ctrl+p pause   1 help   2 settings   3 stats
-```
+<p align="center">
+  <img src="docs/typing.svg" alt="glyph typing test in progress" width="820">
+</p>
 
 - **No dependencies.** It uses only the Python standard library: raw terminal input, a
   double-buffered truecolor renderer, and no curses.
@@ -27,6 +16,18 @@ results screen shows your numbers and how you're progressing.
 - **Local history.** Personal bests, lifetime totals and a progress graph are saved on your machine.
 - **Configurable.** 9 themes (dark and extra-dark), 9 accent colors, caret styles, layout density,
   error behavior and stats visibility.
+
+## Screenshots
+
+| Results | Statistics |
+| --- | --- |
+| <img src="docs/results.svg" alt="results screen with speed chart"> | <img src="docs/stats.svg" alt="statistics dashboard"> |
+
+| Menu | Settings |
+| --- | --- |
+| <img src="docs/menu.svg" alt="main menu"> | <img src="docs/settings.svg" alt="settings screen"> |
+
+These are real frames from the app, rendered with `python3 tools/screenshots.py`.
 
 ---
 

@@ -176,7 +176,11 @@ class StatsScreen(Screen):
         rows = store.bests_by_mode()
         h = max(4, len(rows) + 4)
         draw_box(c, x0, y, w, h, p, title="personal bests")
-        c.put(x0 + 2, y + 1, f"{'test':<12}{'wpm':>7}{'acc':>8}{'raw':>7}   {'words':<18}", p.st(p.sub))
+        show_raw = w >= 58  # drop the raw column in narrow panels so the pool name fits
+        info_x = 39 if show_raw else 31
+        hdr = f"{'test':<12}{'wpm':>7}{'acc':>8}" + (f"{'raw':>7}" if show_raw else "")
+        c.put(x0 + 2, y + 1, hdr, p.st(p.sub))
+        c.put(x0 + info_x, y + 1, "words", p.st(p.sub))
         if not rows:
             c.put(x0 + 2, y + 2, "personal bests are not being tracked yet", p.st(p.sub))
         for i, (label, e) in enumerate(rows):
@@ -184,9 +188,14 @@ class StatsScreen(Screen):
             c.put(x0 + 2, ry, f"{label:<12}", p.st(p.text))
             c.put(x0 + 14, ry, f"{e['wpm']:>7.1f}", p.st(p.accent, bold=True))
             c.put(x0 + 21, ry, f"{e.get('acc', 0):>7.1f}%", p.st(p.text))
-            c.put(x0 + 29, ry, f"{e.get('raw', 0):>7.1f}", p.st(p.sub_alt))
-            info = f"{POOLS.get(e.get('pool', ''), e.get('pool', ''))} · {e.get('difficulty', '')}"
-            c.put(x0 + 39, ry, info[: max(0, w - 41)], p.st(p.sub))
+            if show_raw:
+                c.put(x0 + 29, ry, f"{e.get('raw', 0):>7.1f}", p.st(p.sub_alt))
+            pool = POOLS.get(e.get("pool", ""), e.get("pool", ""))
+            room = max(0, w - info_x - 2)
+            info = f"{pool} · {e.get('difficulty', '')}"
+            if len(info) > room:
+                info = pool  # keep the pool name whole rather than cutting the difficulty
+            c.put(x0 + info_x, ry, info[:room], p.st(p.sub))
         return y + h
 
     def _draw_recent(self, c: Canvas, p: Palette, x0: int, y: int, w: int) -> int:
