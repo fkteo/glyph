@@ -34,6 +34,26 @@ results screen shows your numbers and how you're progressing.
 
 You need Python 3.8+. Check with `python3 --version`.
 
+**Quick install (macOS / Linux):**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/fkteo/glyph/main/install.sh | sh
+```
+
+This downloads the latest release into `~/.local/bin/glyph`. Then run `glyph`.
+
+**Quick install (Windows PowerShell):**
+
+```powershell
+iwr https://github.com/fkteo/glyph/releases/latest/download/glyph.pyz -OutFile glyph.pyz; py glyph.pyz
+```
+
+**Or install with pipx straight from GitHub:**
+
+```bash
+pipx install git+https://github.com/fkteo/glyph.git
+```
+
 **Run from the source folder (nothing to install):**
 
 ```bash
