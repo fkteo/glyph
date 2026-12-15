@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glyph-typing"
+version = "1.0.0"
+description = "A minimalist, premium typing test for the terminal."
+readme = "README.md"
+requires-python = ">=3.8"
+keywords = ["typing", "typing-test", "wpm", "terminal", "tui", "cli"]
+classifiers = [
+    "Environment :: Console",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment",
+]
+# No runtime dependencies: glyph uses only the Python standard library.
+dependencies = []
+
+[project.scripts]
+glyph = "glyph.__main__:main"
+
+[tool.setuptools]
+packages = ["glyph", "glyph.ui", "glyph.words"]
